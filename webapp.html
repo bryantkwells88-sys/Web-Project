@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Guessing Game</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/custom.css">
+
+  <style>
+    .game-container {
+      max-width: 500px;
+      margin: 3rem auto;
+    }
+
+    .game-card {
+      padding: 2rem;
+      border-radius: 0.75rem;
+      box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
+    }
+
+    .game-log {
+      max-height: 150px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+      background-color: #f8f9fa;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">My Portfolio</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="resume.html">Résumé</a></li>
+          <li class="nav-item"><a class="nav-link active" href="webapp.html">Web App</a></li>
+          <li class="nav-item"><a class="nav-link" href="scratch.html">Scratch Page</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="game-container">
+    <div class="game-card bg-white">
+      <h1 class="h3 mb-3 text-center">Number Guessing Game</h1>
+      <p class="text-muted">
+        I built this web app in collaboration with an AI assistant. 
+        Try to guess the secret number between <strong>1 and 100</strong>.
+      </p>
+
+      <div class="mb-3">
+        <label for="guessInput" class="form-label">Your guess:</label>
+        <input type="number" id="guessInput" class="form-control" min="1" max="100" placeholder="Enter a number 1–100">
+      </div>
+
+      <div class="d-flex gap-2 mb-3">
+        <button id="guessButton" class="btn btn-primary">Guess</button>
+        <button id="newGameButton" class="btn btn-outline-secondary">New Game</button>
+      </div>
+
+      <p id="statusMessage" class="fw-semibold"></p>
+
+      <p class="mb-1"><strong>Attempts:</strong> <span id="attemptCount">0</span></p>
+      <p class="mb-0"><strong>Best Score (fewest guesses):</strong> <span id="bestScore">–</span></p>
+
+      <div class="game-log mt-3" id="gameLog"></div>
+    </div>
+  </main>
+
+
+  <footer class="bg-dark text-white text-center py-3">
+    <p class="m-0">&copy; 2025 Your Name – Number Guessing Game</p>
+  </footer>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    let secretNumber;
+    let attempts;
+    let bestScore = null;
+
+    const guessInput = document.getElementById('guessInput');
+    const guessButton = document.getElementById('guessButton');
+    const newGameButton = document.getElementById('newGameButton');
+    const statusMessage = document.getElementById('statusMessage');
+    const attemptCount = document.getElementById('attemptCount');
+    const bestScoreDisplay = document.getElementById('bestScore');
+    const gameLog = document.getElementById('gameLog');
+
+    function startNewGame() {
+      secretNumber = Math.floor(Math.random() * 100) + 1;
+      attempts = 0;
+      attemptCount.textContent = attempts.toString();
+      statusMessage.textContent = 'New game started! Enter a guess to begin.';
+      statusMessage.className = 'fw-semibold text-primary';
+      gameLog.innerHTML = '';
+      guessInput.value = '';
+      guessInput.focus();
+    }
+
+    function logMessage(message) {
+      const p = document.createElement('p');
+      p.textContent = message;
+      gameLog.prepend(p);
+    }
+
+    function handleGuess() {
+      const value = Number(guessInput.value);
+
+      if (!value || value < 1 || value > 100) {
+        statusMessage.textContent = 'Please enter a valid number between 1 and 100.';
+        statusMessage.className = 'fw-semibold text-danger';
+        return;
+      }
+
+      attempts++;
+      attemptCount.textContent = attempts.toString();
+
+      if (value === secretNumber) {
+        statusMessage.textContent = `Correct! The number was ${secretNumber}.`;
+        statusMessage.className = 'fw-semibold text-success';
+        logMessage(`✅ Correct in ${attempts} guess(es)!`);
+
+        if (bestScore === null || attempts < bestScore) {
+          bestScore = attempts;
+          bestScoreDisplay.textContent = bestScore.toString();
+        }
+      } else if (value < secretNumber) {
+        statusMessage.textContent = 'Too low. Try a higher number.';
+        statusMessage.className = 'fw-semibold text-warning';
+        logMessage(`⬇️ ${value} was too low.`);
+      } else {
+        statusMessage.textContent = 'Too high. Try a lower number.';
+        statusMessage.className = 'fw-semibold text-warning';
+        logMessage(`⬆️ ${value} was too high.`);
+      }
+
+      guessInput.value = '';
+      guessInput.focus();
+    }
+
+    guessButton.addEventListener('click', handleGuess);
+    newGameButton.addEventListener('click', startNewGame);
+    guessInput.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        handleGuess();
+      }
+    });
+
+    // Initialize the game on page load
+    startNewGame();
+  </script>
+</body>
+</html>

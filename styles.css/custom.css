@@ -1,0 +1,17 @@
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.resume-section-title {
+  border-bottom: 2px solid #0d6efd;
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.card {
+  border: none;
+}
+
+main.container {
+  margin-bottom: 3rem;
+}
